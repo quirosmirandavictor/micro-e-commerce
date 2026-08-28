@@ -1,0 +1,46 @@
+{
+  "UserConfig": {
+    "Namespaces": [
+      {
+        "Name": "sbemulatorns",
+        "Queues": [
+          {
+            "Name": "pagos-retry-queue",
+            "Properties": {
+              "DefaultMessageTimeToLive": "PT1H",
+              "LockDuration": "PT30S",
+              "MaxDeliveryCount": 3
+            }
+          }
+        ],
+        "Topics": [
+          {
+            "Name": "orden-creada",
+            "Properties": {
+              "DefaultMessageTimeToLive": "PT1H"
+            },
+            "Subscriptions": [
+              {
+                "Name": "inventario-sub",
+                "Properties": {
+                  "LockDuration": "PT30S",
+                  "MaxDeliveryCount": 3
+                }
+              },
+              {
+                "Name": "notificaciones-sub",
+                "Properties": {
+                  "LockDuration": "PT30S",
+                  "MaxDeliveryCount": 3
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Logging": {
+      "Type": "Console"
+    }
+  }
+}
